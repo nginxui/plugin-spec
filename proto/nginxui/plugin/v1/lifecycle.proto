@@ -113,7 +113,9 @@ message PluginInitializedResponse {}
 
 // PluginConfigureRequest is the params of plugin.configure.
 message PluginConfigureRequest {
-  // Latest settings values. Free-form JSON object keyed by setting key.
+  // Latest settings values. Free-form JSON object keyed by setting key. The
+  // host refuses a save that changes a setting listed in the bound_to of a
+  // secret while keeping the stored secret, see SettingsField.bound_to.
   google.protobuf.Struct settings = 1;
 }
 
@@ -124,7 +126,10 @@ message PluginConfigureResponse {}
 message PluginSettingsTestRequest {
   // Candidate settings values, complete: the host has already put the stored
   // secrets in place of the redaction placeholder. Free-form JSON object
-  // keyed by setting key. The plugin MUST NOT apply them or keep them.
+  // keyed by setting key. The plugin MUST NOT apply them or keep them. The
+  // host uses a stored secret only while every setting it is bound to keeps
+  // its saved value (SettingsField.bound_to, every other setting by
+  // default); otherwise it refuses the test and never sends it.
   google.protobuf.Struct settings = 1;
 }
 

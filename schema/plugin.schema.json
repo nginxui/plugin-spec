@@ -798,7 +798,7 @@
         "bound_to": {
           "type": "array",
           "uniqueItems": true,
-          "description": "Keys of the settings a secret field is bound to. plugin.settings.test receives the stored secret only while every one of them still has its saved value. Absent means every other setting.",
+          "description": "Keys of the settings a secret field is bound to. plugin.settings.test receives the stored secret only while every setting it is bound to still has its saved value; absent or empty means every other setting. Saving keeps the stored secret only while every setting listed here keeps its saved value, otherwise the save is refused and the secret has to be entered again; absent or empty leaves saving unrestricted. A newly entered secret is always accepted.",
           "items": { "type": "string", "minLength": 1 }
         }
       }
