@@ -350,6 +350,16 @@
     "direction": "host_to_plugin"
   },
   {
+    "rpc_name": "plugin.settings.test",
+    "service": "nginxui.plugin.v1.Plugin",
+    "method": "SettingsTest",
+    "full_method": "/nginxui.plugin.v1.Plugin/SettingsTest",
+    "request": "nginxui.plugin.v1.PluginSettingsTestRequest",
+    "response": "nginxui.plugin.v1.PluginSettingsTestResponse",
+    "notification": false,
+    "direction": "host_to_plugin"
+  },
+  {
     "rpc_name": "plugin.ping",
     "service": "nginxui.plugin.v1.Plugin",
     "method": "Ping",

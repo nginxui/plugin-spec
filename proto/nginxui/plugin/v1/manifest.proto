@@ -411,6 +411,16 @@ message SettingsSchema {
   string header = 1;
   string footer = 2;
   repeated SettingsField settings = 3;
+  // Declares that the plugin serves plugin.settings.test. Absent means it
+  // does not, and the host never sends the method.
+  SettingsTest test = 4;
+}
+
+// SettingsTest tunes plugin.settings.test. Every field is optional.
+message SettingsTest {
+  // How long the host waits for the answer, in seconds. 0 means 15, the
+  // largest value is 60.
+  int32 timeout_seconds = 1;
 }
 
 // SettingsField is one entry of SettingsSchema.
@@ -425,6 +435,10 @@ message SettingsField {
   // Choices of a select field.
   repeated SettingsOption options = 6;
   bool required = 7;
+  // Keys of the settings a secret is bound to, for a "secret" field only.
+  // plugin.settings.test receives the stored secret only while every one of
+  // them still has its saved value. Empty means every other setting.
+  repeated string bound_to = 8;
 }
 
 // SettingsOption is a choice of a select field.

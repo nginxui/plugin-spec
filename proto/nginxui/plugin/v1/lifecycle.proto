@@ -28,6 +28,13 @@ service Plugin {
     option (nginxui.plugin.v1.rpc_name) = "plugin.configure";
   }
 
+  // Asks the plugin to test candidate settings without applying them, e.g.
+  // for a "test connection" button of the settings form. Optional: the host
+  // sends it only to a plugin whose manifest declares settings_schema.test.
+  rpc SettingsTest(PluginSettingsTestRequest) returns (PluginSettingsTestResponse) {
+    option (nginxui.plugin.v1.rpc_name) = "plugin.settings.test";
+  }
+
   // Liveness probe.
   rpc Ping(PluginPingRequest) returns (PluginPingResponse) {
     option (nginxui.plugin.v1.rpc_name) = "plugin.ping";
@@ -112,6 +119,23 @@ message PluginConfigureRequest {
 
 // PluginConfigureResponse is the result of plugin.configure. It is empty.
 message PluginConfigureResponse {}
+
+// PluginSettingsTestRequest is the params of plugin.settings.test.
+message PluginSettingsTestRequest {
+  // Candidate settings values, complete: the host has already put the stored
+  // secrets in place of the redaction placeholder. Free-form JSON object
+  // keyed by setting key. The plugin MUST NOT apply them or keep them.
+  google.protobuf.Struct settings = 1;
+}
+
+// PluginSettingsTestResponse is the result of plugin.settings.test.
+message PluginSettingsTestResponse {
+  // Whether the candidate settings work.
+  bool ok = 1;
+  // Short text for the person. It MUST NOT contain a credential, a request
+  // header or a response body.
+  string message = 2;
+}
 
 // PluginPingRequest is the params of plugin.ping. It is empty.
 message PluginPingRequest {}
