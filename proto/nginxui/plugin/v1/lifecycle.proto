@@ -113,9 +113,7 @@ message PluginInitializedResponse {}
 
 // PluginConfigureRequest is the params of plugin.configure.
 message PluginConfigureRequest {
-  // Latest settings values. Free-form JSON object keyed by setting key. The
-  // host refuses a save that changes a setting listed in the bound_to of a
-  // secret while keeping the stored secret, see SettingsField.bound_to.
+  // Latest settings values. Free-form JSON object keyed by setting key.
   google.protobuf.Struct settings = 1;
 }
 
