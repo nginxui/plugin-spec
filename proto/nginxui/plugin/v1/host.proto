@@ -385,6 +385,11 @@ message HostSite {
   // Configuration file of the site relative to the nginx configuration
   // directory, readable with host.nginx.config.get.
   string config_file = 4;
+  // The names of the server_name directives of the site, as written in the
+  // configuration: wildcard names, regular expressions and "_" included.
+  // Included files inside the nginx configuration directory are followed.
+  // Without duplicates, in configuration order. Never null.
+  repeated string server_names = 5;
 }
 
 // HostCertsListRequest is the params of host.certs.list. It is empty.
