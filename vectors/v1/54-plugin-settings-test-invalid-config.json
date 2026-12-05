@@ -1,0 +1,17 @@
+{
+  "description": "A plugin rejects one value of the candidate settings with -32003 and names the setting in data.field.",
+  "method": "plugin.settings.test",
+  "direction": "host_to_plugin",
+  "kind": "request",
+  "request": {
+    "jsonrpc": "2.0",
+    "id": 4,
+    "method": "plugin.settings.test",
+    "params": { "settings": { "url": "https://api.example.com", "api_key": "wrong" } }
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "id": 4,
+    "error": { "code": -32003, "message": "the API key was rejected", "data": { "field": "api_key" } }
+  }
+}

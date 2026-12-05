@@ -747,6 +747,20 @@
         "settings": {
           "type": "array",
           "items": { "$ref": "#/$defs/settingsField" }
+        },
+        "test": { "$ref": "#/$defs/settingsTest" }
+      }
+    },
+    "settingsTest": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Declares that the plugin serves plugin.settings.test.",
+      "properties": {
+        "timeout_seconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60,
+          "description": "How long the host waits for the answer, in seconds. 0 means 15."
         }
       }
     },
@@ -780,7 +794,13 @@
           "type": "array",
           "items": { "$ref": "#/$defs/settingsOption" }
         },
-        "required": { "type": "boolean" }
+        "required": { "type": "boolean" },
+        "bound_to": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "Keys of the settings a secret field is bound to. plugin.settings.test receives the stored secret only while every setting it is bound to still has its saved value; absent or empty means every other setting. Saving keeps the stored secret only while every setting listed here keeps its saved value, otherwise the save is refused and the secret has to be entered again; absent or empty leaves saving unrestricted. A newly entered secret is always accepted.",
+          "items": { "type": "string", "minLength": 1 }
+        }
       }
     },
     "settingsOption": {
