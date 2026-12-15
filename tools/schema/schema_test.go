@@ -323,3 +323,25 @@ func TestSchemaAcceptsHostProtoPermissions(t *testing.T) {
 		}
 	}
 }
+
+// TestFieldTypeEnumsAllowList asserts that plugin.schema.json accepts the
+// "list" configuration and settings field type the proto documents. A list
+// value travels as one config string holding a JSON array of strings.
+func TestFieldTypeEnumsAllowList(t *testing.T) {
+	data, err := os.ReadFile(schemaPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var manifest node
+	if err = json.Unmarshal(data, &manifest); err != nil {
+		t.Fatal(err)
+	}
+
+	for _, def := range []string{"configurationField", "settingsField"} {
+		typeNode := manifest["$defs"].(node)[def].(node)["properties"].(node)["type"].(node)
+		enum, _ := typeNode["enum"].([]any)
+		if !slices.Contains(enum, any("list")) {
+			t.Errorf("$defs/%s.type enum does not allow list: %v", def, enum)
+		}
+	}
+}
