@@ -382,7 +382,8 @@ message ConfigurationSchema {
 message ConfigurationField {
   // Key of the value in the config map.
   string key = 1;
-  // One of "text" (default), "textarea", "number", "bool".
+  // One of "text" (default), "textarea", "number", "bool" or "list". A list
+  // value is one config string holding a JSON array of strings.
   string type = 2;
   string display_name = 3;
   string help_text = 4;
@@ -426,7 +427,8 @@ message SettingsTest {
 // SettingsField is one entry of SettingsSchema.
 message SettingsField {
   string key = 1;
-  // One of "text", "bool", "number", "select", "secret", "textarea".
+  // One of "text", "bool", "number", "select", "secret", "textarea" or
+  // "list".
   string type = 2;
   string display_name = 3;
   string help_text = 4;

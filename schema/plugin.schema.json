@@ -699,8 +699,8 @@
         "key": { "type": "string", "minLength": 1 },
         "type": {
           "type": "string",
-          "enum": ["text", "textarea", "number", "bool"],
-          "description": "Absent means text."
+          "enum": ["text", "textarea", "number", "bool", "list"],
+          "description": "Absent means text. A list value is one string holding a JSON array of strings."
         },
         "display_name": { "type": "string", "minLength": 1 },
         "help_text": { "type": "string" },
