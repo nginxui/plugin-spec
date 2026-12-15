@@ -1,0 +1,27 @@
+{
+  "description": "The host validates a target against the certificate it serves and forwards the user's UI locale.",
+  "method": "deploy.validate",
+  "direction": "host_to_plugin",
+  "kind": "request",
+  "request": {
+    "jsonrpc": "2.0",
+    "id": 105,
+    "method": "deploy.validate",
+    "params": {
+      "kind": "mycdn",
+      "config": { "api_token": "tok_live_xxx", "zone_id": "zone_123" },
+      "certificate": {
+        "name": "example.com",
+        "domains": ["example.com", "www.example.com"],
+        "certificate_pem": "-----BEGIN CERTIFICATE-----\nMIIBleaf\n-----END CERTIFICATE-----\n",
+        "not_after": "2026-12-20T08:15:00Z"
+      },
+      "locale": "zh_CN"
+    }
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "id": 105,
+    "result": {}
+  }
+}

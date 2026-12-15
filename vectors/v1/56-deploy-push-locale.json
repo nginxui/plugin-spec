@@ -1,0 +1,29 @@
+{
+  "description": "The host pushes a certificate and forwards the user's UI locale so the plugin can localize its answer.",
+  "method": "deploy.push",
+  "direction": "host_to_plugin",
+  "kind": "request",
+  "request": {
+    "jsonrpc": "2.0",
+    "id": 106,
+    "method": "deploy.push",
+    "params": {
+      "kind": "mycdn",
+      "config": { "api_token": "tok_live_xxx", "zone_id": "zone_123" },
+      "certificate": {
+        "name": "example.com",
+        "domains": ["example.com", "www.example.com"],
+        "certificate_pem": "-----BEGIN CERTIFICATE-----\nMIIBleaf\n-----END CERTIFICATE-----\n",
+        "private_key_pem": "-----BEGIN EC PRIVATE KEY-----\nMHckey\n-----END EC PRIVATE KEY-----\n",
+        "chain_pem": "-----BEGIN CERTIFICATE-----\nMIIBissuer\n-----END CERTIFICATE-----\n",
+        "not_after": "2026-12-20T08:15:00Z"
+      },
+      "locale": "zh_CN"
+    }
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "id": 106,
+    "result": { "message": "Certificate cert_8f2 uploaded and bound to zone zone_123." }
+  }
+}
