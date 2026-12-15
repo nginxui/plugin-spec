@@ -29,6 +29,26 @@ message DeployValidateRequest {
   string kind = 1;
   // Field values the person filled in, keyed by field key.
   map<string, string> config = 2;
+  // The certificate the target serves. Absent when the target serves all
+  // certificates, when the host cannot read the certificate, or when an older
+  // host calls.
+  DeployCertificateContext certificate = 3;
+  // UI language code of the user who triggered the call. Empty or unknown
+  // means English.
+  string locale = 4;
+}
+
+// DeployCertificateContext describes the certificate a target serves, without
+// its private key, so deploy.validate can check the configuration against it.
+message DeployCertificateContext {
+  // Name of the certificate in the host.
+  string name = 1;
+  // Domains and IP addresses the certificate covers.
+  repeated string domains = 2;
+  // The leaf certificate, PEM encoded.
+  string certificate_pem = 3;
+  // Expiry of the leaf certificate as an RFC 3339 timestamp.
+  string not_after = 4;
 }
 
 // DeployValidateResponse is the result of deploy.validate. It is empty.
@@ -44,6 +64,9 @@ message DeployPushRequest {
   DeployCertificate certificate = 3;
   // Check the target and the credentials without changing anything.
   bool dry_run = 4;
+  // UI language code of the user who triggered the call. Empty or unknown
+  // means English.
+  string locale = 5;
 }
 
 // DeployCertificate is the certificate deploy.push carries.
