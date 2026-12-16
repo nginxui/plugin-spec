@@ -49,4 +49,4 @@ and `plugin.exit`. It needs nothing beyond the Python 3 standard library.
 
 ## License
 
-AGPL-3.0. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
