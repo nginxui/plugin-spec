@@ -100,4 +100,4 @@ supported side by side until the old one is retired.
 
 ## License
 
-AGPL-3.0. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
