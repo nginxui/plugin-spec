@@ -1,5 +1,5 @@
 {
-  "description": "List records in a zone, filtered by name and type.",
+  "description": "List records in a zone, filtered by a relative-name substring and record type.",
   "method": "dns.records.list",
   "direction": "host_to_plugin",
   "kind": "request",
@@ -12,7 +12,7 @@
       "config": { "API_TOKEN": "example-token" },
       "domain": "example.com",
       "type": "A",
-      "name": "www"
+      "name": "ww"
     }
   },
   "response": {

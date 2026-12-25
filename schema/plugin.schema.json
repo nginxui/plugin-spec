@@ -422,7 +422,7 @@
         "code": {
           "type": "string",
           "pattern": "^[a-z0-9-]{2,32}$",
-          "description": "A code no two installed dns01 plugins may share."
+          "description": "Provider code. Among enabled plugins claiming a code, the official DNS-01 plugin wins its dns01 codes; otherwise the lowest plugin id wins per capability. A dns.records provider is exposed only if its owner also owns the code for dns01 when a dns01 owner exists. Built-in DNS record providers take precedence."
         },
         "links": {
           "type": "object",

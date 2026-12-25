@@ -7,8 +7,16 @@ import "nginxui/plugin/v1/options.proto";
 option go_package = "github.com/nginxui/plugin-spec/gen/go/nginxui/plugin/v1;pluginv1";
 
 // DNSRecords manages ordinary DNS records independently of DNS-01 challenges.
+//
+// Provider codes are selected among enabled plugins, not reserved merely by
+// installation. For each capability the host selects the lexicographically
+// smallest plugin id claiming a code, except that com.nginxui.dns01 always wins
+// its dns01 codes. If a dns01 owner exists for a code, the selected
+// dns.records owner is exposed only when it is the same plugin. Built-in DNS
+// record providers take precedence over plugins for their codes.
 service DNSRecords {
-  // Lists records in a zone.
+  // Lists records in a zone. The plugin collects every vendor page itself;
+  // an error on any page must not be returned as a successful partial list.
   rpc List(DNSRecordsListRequest) returns (DNSRecordsListResponse) {
     option (nginxui.plugin.v1.rpc_name) = "dns.records.list";
   }
@@ -26,13 +34,16 @@ service DNSRecords {
   }
 }
 
-// DNSRecord is a record as returned by the vendor.
+// DNSRecord is a record as returned by the vendor. Names are relative to the
+// requested domain, using "@" for the zone apex, never fully qualified names.
 message DNSRecord {
   string id = 1;
   string type = 2;
   string name = 3;
   string content = 4;
   int32 ttl = 5;
+  // The vendor's own line code, not a display name. A method to list available
+  // line codes may be added later; it is not part of this capability today.
   string line = 6;
   optional int32 priority = 7;
   optional int32 weight = 8;
@@ -40,12 +51,19 @@ message DNSRecord {
   string comment = 10;
 }
 
-// DNSRecordInput is the desired record. Unset optional fields remain unset.
+// DNSRecordInput is the desired record. Names are relative to the requested
+// domain, using "@" for the zone apex, never fully qualified names.
+//
+// On update, an unset optional field keeps its current value, including line.
+// Present optional values, including 0 or false, are applied. On creation,
+// unset optional fields use the vendor's default. An empty comment clears the
+// comment on update; an omitted comment also decodes as empty.
 message DNSRecordInput {
   string type = 1;
   string name = 2;
   string content = 3;
   int32 ttl = 4;
+  // The vendor's own line code.
   optional string line = 5;
   optional int32 priority = 6;
   optional int32 weight = 7;
@@ -59,10 +77,12 @@ message DNSRecordsListRequest {
   map<string, string> config = 2;
   string domain = 3;
   string type = 4;
+  // A case-insensitive substring of the relative record name; an empty filter
+  // matches every name. The apex is represented as "@".
   string name = 5;
 }
 
-// DNSRecordsListResponse contains all matching records.
+// DNSRecordsListResponse contains all matching records across all vendor pages.
 message DNSRecordsListResponse {
   repeated DNSRecord records = 1;
 }

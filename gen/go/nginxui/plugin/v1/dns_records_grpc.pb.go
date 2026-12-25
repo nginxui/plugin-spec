@@ -30,8 +30,16 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 //
 // DNSRecords manages ordinary DNS records independently of DNS-01 challenges.
+//
+// Provider codes are selected among enabled plugins, not reserved merely by
+// installation. For each capability the host selects the lexicographically
+// smallest plugin id claiming a code, except that com.nginxui.dns01 always wins
+// its dns01 codes. If a dns01 owner exists for a code, the selected
+// dns.records owner is exposed only when it is the same plugin. Built-in DNS
+// record providers take precedence over plugins for their codes.
 type DNSRecordsClient interface {
-	// Lists records in a zone.
+	// Lists records in a zone. The plugin collects every vendor page itself;
+	// an error on any page must not be returned as a successful partial list.
 	List(ctx context.Context, in *DNSRecordsListRequest, opts ...grpc.CallOption) (*DNSRecordsListResponse, error)
 	// Creates a record.
 	Create(ctx context.Context, in *DNSRecordsCreateRequest, opts ...grpc.CallOption) (*DNSRecordsCreateResponse, error)
@@ -94,8 +102,16 @@ func (c *dNSRecordsClient) Delete(ctx context.Context, in *DNSRecordsDeleteReque
 // for forward compatibility.
 //
 // DNSRecords manages ordinary DNS records independently of DNS-01 challenges.
+//
+// Provider codes are selected among enabled plugins, not reserved merely by
+// installation. For each capability the host selects the lexicographically
+// smallest plugin id claiming a code, except that com.nginxui.dns01 always wins
+// its dns01 codes. If a dns01 owner exists for a code, the selected
+// dns.records owner is exposed only when it is the same plugin. Built-in DNS
+// record providers take precedence over plugins for their codes.
 type DNSRecordsServer interface {
-	// Lists records in a zone.
+	// Lists records in a zone. The plugin collects every vendor page itself;
+	// an error on any page must not be returned as a successful partial list.
 	List(context.Context, *DNSRecordsListRequest) (*DNSRecordsListResponse, error)
 	// Creates a record.
 	Create(context.Context, *DNSRecordsCreateRequest) (*DNSRecordsCreateResponse, error)
