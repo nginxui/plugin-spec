@@ -1,0 +1,106 @@
+syntax = "proto3";
+
+package nginxui.plugin.v1;
+
+import "nginxui/plugin/v1/options.proto";
+
+option go_package = "github.com/nginxui/plugin-spec/gen/go/nginxui/plugin/v1;pluginv1";
+
+// DNSRecords manages ordinary DNS records independently of DNS-01 challenges.
+service DNSRecords {
+  // Lists records in a zone.
+  rpc List(DNSRecordsListRequest) returns (DNSRecordsListResponse) {
+    option (nginxui.plugin.v1.rpc_name) = "dns.records.list";
+  }
+  // Creates a record.
+  rpc Create(DNSRecordsCreateRequest) returns (DNSRecordsCreateResponse) {
+    option (nginxui.plugin.v1.rpc_name) = "dns.records.create";
+  }
+  // Updates a record identified by the vendor.
+  rpc Update(DNSRecordsUpdateRequest) returns (DNSRecordsUpdateResponse) {
+    option (nginxui.plugin.v1.rpc_name) = "dns.records.update";
+  }
+  // Deletes a record identified by the vendor.
+  rpc Delete(DNSRecordsDeleteRequest) returns (DNSRecordsDeleteResponse) {
+    option (nginxui.plugin.v1.rpc_name) = "dns.records.delete";
+  }
+}
+
+// DNSRecord is a record as returned by the vendor.
+message DNSRecord {
+  string id = 1;
+  string type = 2;
+  string name = 3;
+  string content = 4;
+  int32 ttl = 5;
+  string line = 6;
+  optional int32 priority = 7;
+  optional int32 weight = 8;
+  optional bool proxied = 9;
+  string comment = 10;
+}
+
+// DNSRecordInput is the desired record. Unset optional fields remain unset.
+message DNSRecordInput {
+  string type = 1;
+  string name = 2;
+  string content = 3;
+  int32 ttl = 4;
+  optional string line = 5;
+  optional int32 priority = 6;
+  optional int32 weight = 7;
+  optional bool proxied = 8;
+  string comment = 9;
+}
+
+// DNSRecordsListRequest names the provider, credential, zone and optional filters.
+message DNSRecordsListRequest {
+  string provider = 1;
+  map<string, string> config = 2;
+  string domain = 3;
+  string type = 4;
+  string name = 5;
+}
+
+// DNSRecordsListResponse contains all matching records.
+message DNSRecordsListResponse {
+  repeated DNSRecord records = 1;
+}
+
+// DNSRecordsCreateRequest creates a record in the zone.
+message DNSRecordsCreateRequest {
+  string provider = 1;
+  map<string, string> config = 2;
+  string domain = 3;
+  DNSRecordInput record = 4;
+}
+
+// DNSRecordsCreateResponse contains the created record.
+message DNSRecordsCreateResponse {
+  DNSRecord record = 1;
+}
+
+// DNSRecordsUpdateRequest updates the record identified by id.
+message DNSRecordsUpdateRequest {
+  string provider = 1;
+  map<string, string> config = 2;
+  string domain = 3;
+  string id = 4;
+  DNSRecordInput record = 5;
+}
+
+// DNSRecordsUpdateResponse contains the updated record.
+message DNSRecordsUpdateResponse {
+  DNSRecord record = 1;
+}
+
+// DNSRecordsDeleteRequest deletes the record identified by id.
+message DNSRecordsDeleteRequest {
+  string provider = 1;
+  map<string, string> config = 2;
+  string domain = 3;
+  string id = 4;
+}
+
+// DNSRecordsDeleteResponse is empty.
+message DNSRecordsDeleteResponse {}

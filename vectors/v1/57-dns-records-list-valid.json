@@ -1,0 +1,27 @@
+{
+  "description": "List records in a zone, filtered by name and type.",
+  "method": "dns.records.list",
+  "direction": "host_to_plugin",
+  "kind": "request",
+  "request": {
+    "jsonrpc": "2.0",
+    "id": 60,
+    "method": "dns.records.list",
+    "params": {
+      "provider": "exampledns",
+      "config": { "API_TOKEN": "example-token" },
+      "domain": "example.com",
+      "type": "A",
+      "name": "www"
+    }
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "id": 60,
+    "result": {
+      "records": [
+        { "id": "record-1", "type": "A", "name": "www", "content": "192.0.2.1", "ttl": 300 }
+      ]
+    }
+  }
+}

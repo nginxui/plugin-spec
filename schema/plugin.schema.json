@@ -21,6 +21,13 @@
     },
     {
       "if": {
+        "properties": { "capabilities": { "contains": { "const": "dns.records" } } },
+        "required": ["capabilities"]
+      },
+      "then": { "required": ["dns_records"] }
+    },
+    {
+      "if": {
         "properties": { "capabilities": { "contains": { "const": "http" } } },
         "required": ["capabilities"]
       },
@@ -140,7 +147,7 @@
     "content": { "$ref": "#/$defs/manifestContent" },
     "capabilities": {
       "type": "array",
-      "items": { "type": "string", "enum": ["dns01", "http", "notify", "probe", "mcp", "storage", "cert.deploy", "security.blocklist", "upstream.discovery", "log.sink"] },
+      "items": { "type": "string", "enum": ["dns01", "dns.records", "http", "notify", "probe", "mcp", "storage", "cert.deploy", "security.blocklist", "upstream.discovery", "log.sink"] },
       "uniqueItems": true,
       "description": "Capabilities the plugin implements."
     },
@@ -184,6 +191,7 @@
       "items": { "$ref": "#/$defs/manifestScreenshot" }
     },
     "dns01": { "$ref": "#/$defs/manifestDns01" },
+    "dns_records": { "$ref": "#/$defs/manifestDns01" },
     "http": { "$ref": "#/$defs/manifestHttp" },
     "settings_schema": {
       "oneOf": [
