@@ -31,11 +31,13 @@ const (
 //
 // DNSRecords manages ordinary DNS records independently of DNS-01 challenges.
 //
-// Provider codes are selected among enabled plugins, not reserved merely by
-// installation. For each capability the host selects the lexicographically
-// smallest plugin id claiming a code, except that com.nginxui.dns01 always wins
-// its dns01 codes. If a dns01 owner exists for a code, the selected
-// dns.records owner is exposed only when it is the same plugin. Built-in DNS
+// For dns.records, an enabled dns01 owner wins a provider code when it also
+// declares dns.records for that code. If an enabled dns01 owner does not
+// declare dns.records for the code, no other plugin may expose that code for
+// dns.records; a records-only plugin must use a different code. This also
+// applies to codes owned by com.nginxui.dns01, which provides over 200 DNS-01
+// providers. If no enabled dns01 plugin owns the code, the enabled
+// dns.records plugin with the lexicographically lowest id wins. Built-in DNS
 // record providers take precedence over plugins for their codes.
 type DNSRecordsClient interface {
 	// Lists records in a zone. The plugin collects every vendor page itself;
@@ -103,11 +105,13 @@ func (c *dNSRecordsClient) Delete(ctx context.Context, in *DNSRecordsDeleteReque
 //
 // DNSRecords manages ordinary DNS records independently of DNS-01 challenges.
 //
-// Provider codes are selected among enabled plugins, not reserved merely by
-// installation. For each capability the host selects the lexicographically
-// smallest plugin id claiming a code, except that com.nginxui.dns01 always wins
-// its dns01 codes. If a dns01 owner exists for a code, the selected
-// dns.records owner is exposed only when it is the same plugin. Built-in DNS
+// For dns.records, an enabled dns01 owner wins a provider code when it also
+// declares dns.records for that code. If an enabled dns01 owner does not
+// declare dns.records for the code, no other plugin may expose that code for
+// dns.records; a records-only plugin must use a different code. This also
+// applies to codes owned by com.nginxui.dns01, which provides over 200 DNS-01
+// providers. If no enabled dns01 plugin owns the code, the enabled
+// dns.records plugin with the lexicographically lowest id wins. Built-in DNS
 // record providers take precedence over plugins for their codes.
 type DNSRecordsServer interface {
 	// Lists records in a zone. The plugin collects every vendor page itself;
