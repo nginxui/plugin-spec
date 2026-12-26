@@ -21,6 +21,13 @@
     },
     {
       "if": {
+        "properties": { "capabilities": { "contains": { "const": "dns.records" } } },
+        "required": ["capabilities"]
+      },
+      "then": { "required": ["dns_records"] }
+    },
+    {
+      "if": {
         "properties": { "capabilities": { "contains": { "const": "http" } } },
         "required": ["capabilities"]
       },
@@ -140,7 +147,7 @@
     "content": { "$ref": "#/$defs/manifestContent" },
     "capabilities": {
       "type": "array",
-      "items": { "type": "string", "enum": ["dns01", "http", "notify", "probe", "mcp", "storage", "cert.deploy", "security.blocklist", "upstream.discovery", "log.sink"] },
+      "items": { "type": "string", "enum": ["dns01", "dns.records", "http", "notify", "probe", "mcp", "storage", "cert.deploy", "security.blocklist", "upstream.discovery", "log.sink"] },
       "uniqueItems": true,
       "description": "Capabilities the plugin implements."
     },
@@ -184,6 +191,7 @@
       "items": { "$ref": "#/$defs/manifestScreenshot" }
     },
     "dns01": { "$ref": "#/$defs/manifestDns01" },
+    "dns_records": { "$ref": "#/$defs/manifestDns01" },
     "http": { "$ref": "#/$defs/manifestHttp" },
     "settings_schema": {
       "oneOf": [
@@ -414,7 +422,7 @@
         "code": {
           "type": "string",
           "pattern": "^[a-z0-9-]{2,32}$",
-          "description": "A code no two installed dns01 plugins may share."
+          "description": "Provider code. For dns.records, the enabled dns01 owner wins when it also declares dns.records for the code; if it does not, no other plugin may expose that code for dns.records. A records-only plugin must use a different code. If no dns01 plugin owns the code, the enabled dns.records plugin with the lowest id wins. The official DNS-01 plugin owns over 200 provider codes. Built-in DNS record providers take precedence."
         },
         "links": {
           "type": "object",

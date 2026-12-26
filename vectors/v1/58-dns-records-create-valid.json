@@ -1,0 +1,24 @@
+{
+  "description": "Create a DNS record with optional routing attributes.",
+  "method": "dns.records.create",
+  "direction": "host_to_plugin",
+  "kind": "request",
+  "request": {
+    "jsonrpc": "2.0",
+    "id": 61,
+    "method": "dns.records.create",
+    "params": {
+      "provider": "exampledns",
+      "config": { "API_TOKEN": "example-token" },
+      "domain": "example.com",
+      "record": { "type": "MX", "name": "@", "content": "mail.example.com", "ttl": 300, "priority": 0, "proxied": false }
+    }
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "id": 61,
+    "result": {
+      "record": { "id": "record-2", "type": "MX", "name": "@", "content": "mail.example.com", "ttl": 300, "priority": 0, "proxied": false }
+    }
+  }
+}
