@@ -38,6 +38,7 @@ service DNSRecords {
 
 // DNSRecord is a record as returned by the vendor. Names are relative to the
 // requested domain, using "@" for the zone apex, never fully qualified names.
+// Return internationalized labels as lowercase ASCII (punycode).
 message DNSRecord {
   string id = 1;
   string type = 2;
@@ -54,7 +55,8 @@ message DNSRecord {
 }
 
 // DNSRecordInput is the desired record. Names are relative to the requested
-// domain, using "@" for the zone apex, never fully qualified names.
+// domain, using "@" for the zone apex, never fully qualified names. The host
+// converts internationalized labels to lowercase ASCII (punycode).
 //
 // On update, an unset optional field clears its current value, including line.
 // Present optional values, including 0 or false, are applied. On creation,
@@ -80,7 +82,8 @@ message DNSRecordsListRequest {
   string domain = 3;
   string type = 4;
   // Exact match against the relative record name; an empty filter matches
-  // every name. The apex is represented as "@".
+  // every name. The apex is represented as "@". The host converts
+  // internationalized labels to lowercase ASCII (punycode).
   string name = 5;
 }
 
