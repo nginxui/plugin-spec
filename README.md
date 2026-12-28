@@ -63,7 +63,7 @@ make check      # lint, fail on stale generated files, run the Go tests
 
 The tools land in `$(go env GOPATH)/bin`, which the Makefile puts on `PATH`.
 Lint uses the `STANDARD` rule set with one exception, `SERVICE_SUFFIX`: the
-service names (`Plugin`, `Host`, `DNS01`, `HTTP`, `Notify`, `Probe`, `MCP`,
+service names (`Plugin`, `Host`, `DNS01`, `DNSRecords`, `HTTP`, `Notify`, `Probe`, `MCP`,
 `Storage`, `Deploy`, `Blocklist`, `Discovery`, `LogSink`, `Events`) are part
 of the published gRPC paths and stay short. The generated files are
 committed; run `make generate` after every change under `proto/` and commit

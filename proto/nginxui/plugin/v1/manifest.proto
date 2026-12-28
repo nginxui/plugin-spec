@@ -85,6 +85,8 @@ message Manifest {
   // plugin by the GitHub owner of its repository, and the submission checks
   // warn when this differs.
   string author = 34;
+  // Providers that support ordinary DNS record management.
+  ManifestDNSRecords dns_records = 35;
 }
 
 // ManifestScreenshot is one image of a catalog listing. The paths are
@@ -191,6 +193,11 @@ message ManifestCron {
 
 // ManifestDNS01 is the metadata block of the dns01 capability.
 message ManifestDNS01 {
+  repeated DNS01Provider providers = 1;
+}
+
+// ManifestDNSRecords declares providers that manage DNS records.
+message ManifestDNSRecords {
   repeated DNS01Provider providers = 1;
 }
 

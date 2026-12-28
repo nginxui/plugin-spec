@@ -1,0 +1,17 @@
+{
+  "description": "A missing credential is reported instead of an empty record list.",
+  "method": "dns.records.list",
+  "direction": "host_to_plugin",
+  "kind": "request",
+  "request": {
+    "jsonrpc": "2.0",
+    "id": 64,
+    "method": "dns.records.list",
+    "params": { "provider": "exampledns", "config": {}, "domain": "example.com" }
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "id": 64,
+    "error": { "code": -32003, "message": "API_TOKEN is required", "data": { "field": "API_TOKEN" } }
+  }
+}

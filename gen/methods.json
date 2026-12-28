@@ -90,6 +90,46 @@
     "direction": "host_to_plugin"
   },
   {
+    "rpc_name": "dns.records.list",
+    "service": "nginxui.plugin.v1.DNSRecords",
+    "method": "List",
+    "full_method": "/nginxui.plugin.v1.DNSRecords/List",
+    "request": "nginxui.plugin.v1.DNSRecordsListRequest",
+    "response": "nginxui.plugin.v1.DNSRecordsListResponse",
+    "notification": false,
+    "direction": "host_to_plugin"
+  },
+  {
+    "rpc_name": "dns.records.create",
+    "service": "nginxui.plugin.v1.DNSRecords",
+    "method": "Create",
+    "full_method": "/nginxui.plugin.v1.DNSRecords/Create",
+    "request": "nginxui.plugin.v1.DNSRecordsCreateRequest",
+    "response": "nginxui.plugin.v1.DNSRecordsCreateResponse",
+    "notification": false,
+    "direction": "host_to_plugin"
+  },
+  {
+    "rpc_name": "dns.records.update",
+    "service": "nginxui.plugin.v1.DNSRecords",
+    "method": "Update",
+    "full_method": "/nginxui.plugin.v1.DNSRecords/Update",
+    "request": "nginxui.plugin.v1.DNSRecordsUpdateRequest",
+    "response": "nginxui.plugin.v1.DNSRecordsUpdateResponse",
+    "notification": false,
+    "direction": "host_to_plugin"
+  },
+  {
+    "rpc_name": "dns.records.delete",
+    "service": "nginxui.plugin.v1.DNSRecords",
+    "method": "Delete",
+    "full_method": "/nginxui.plugin.v1.DNSRecords/Delete",
+    "request": "nginxui.plugin.v1.DNSRecordsDeleteRequest",
+    "response": "nginxui.plugin.v1.DNSRecordsDeleteResponse",
+    "notification": false,
+    "direction": "host_to_plugin"
+  },
+  {
     "rpc_name": "events.on",
     "service": "nginxui.plugin.v1.Events",
     "method": "On",

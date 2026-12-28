@@ -1,0 +1,18 @@
+{
+  "description": "Delete a record identified by its provider-assigned ID.",
+  "method": "dns.records.delete",
+  "direction": "host_to_plugin",
+  "kind": "request",
+  "request": {
+    "jsonrpc": "2.0",
+    "id": 63,
+    "method": "dns.records.delete",
+    "params": {
+      "provider": "exampledns",
+      "config": { "API_TOKEN": "example-token" },
+      "domain": "example.com",
+      "id": "record-1"
+    }
+  },
+  "response": { "jsonrpc": "2.0", "id": 63, "result": {} }
+}

@@ -1,0 +1,25 @@
+{
+  "description": "Update a record while preserving its existing optional values and clearing its comment.",
+  "method": "dns.records.update",
+  "direction": "host_to_plugin",
+  "kind": "request",
+  "request": {
+    "jsonrpc": "2.0",
+    "id": 62,
+    "method": "dns.records.update",
+    "params": {
+      "provider": "exampledns",
+      "config": { "API_TOKEN": "example-token" },
+      "domain": "example.com",
+      "id": "record-1",
+      "record": { "type": "A", "name": "www", "content": "192.0.2.2", "ttl": 600 }
+    }
+  },
+  "response": {
+    "jsonrpc": "2.0",
+    "id": 62,
+    "result": {
+      "record": { "id": "record-1", "type": "A", "name": "www", "content": "192.0.2.2", "ttl": 600, "line": "telecom", "priority": 0, "weight": 5, "proxied": false }
+    }
+  }
+}
