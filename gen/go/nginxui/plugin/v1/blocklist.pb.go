@@ -79,7 +79,9 @@ func (x *BlocklistFetchRequest) GetConfig() map[string]string {
 // BlocklistFetchResponse is the result of blocklist.fetch.
 type BlocklistFetchResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// The complete list of the source. An empty list names no address.
+	// The complete list of the source. An empty list denies nothing. For a
+	// source used to allow addresses it counts as a failed fetch, and the host
+	// keeps the previous list.
 	Entries []*BlocklistEntry `protobuf:"bytes,1,rep,name=entries,proto3" json:"entries,omitempty"`
 	// How long the list stays fresh, in seconds. 0 leaves the refresh
 	// interval to the host.

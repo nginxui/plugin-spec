@@ -640,7 +640,7 @@
           "minItems": 1,
           "items": { "type": "string", "enum": ["deny", "allow"] },
           "uniqueItems": true,
-          "description": "What a list of this kind may be used for. deny: the addresses in the list may not connect. allow: only the addresses in the list may connect. Absent means deny only. A host that does not know this member ignores it and offers deny only."
+          "description": "What a list of this kind may be used for. deny: the addresses in the list may not connect. allow: only the addresses in the list may connect, next to those the person allows in other ways. Absent means deny only. A host that does not know this member ignores it and offers deny only."
         }
       }
     },

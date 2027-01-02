@@ -2010,12 +2010,13 @@ type BlocklistSource struct {
 	// Default refresh interval of a source of this kind. 0 means 3600, a
 	// value below 60 is invalid.
 	RefreshSeconds int32 `protobuf:"varint,4,opt,name=refresh_seconds,json=refreshSeconds,proto3" json:"refresh_seconds,omitempty"`
-	// What a list of this kind may be used for, each value at most once:
-	// "deny", the addresses in the list may not connect, or "allow", only the
-	// addresses in the list may connect. Empty means "deny" only. The person
-	// picks one of them for each source, and blocklist.fetch is the same for
-	// both. A host that does not know this field ignores it and offers "deny"
-	// only.
+	// What a list of this kind may be used for, each value at most once.
+	// "deny": the addresses in the list may not connect. "allow": only the
+	// addresses in the list may connect, next to those the person allows in
+	// other ways. Absent means "deny" only, an empty array is invalid. The
+	// person picks one of them for each source, and blocklist.fetch is the same
+	// for both. A host that does not know this field ignores it and offers
+	// "deny" only.
 	Modes         []string `protobuf:"bytes,5,rep,name=modes,proto3" json:"modes,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
