@@ -1998,7 +1998,7 @@ func (x *ManifestBlocklist) GetSources() []*BlocklistSource {
 }
 
 // BlocklistSource describes one kind of source a plugin can fetch a list of
-// addresses to deny from.
+// addresses from.
 type BlocklistSource struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Source kind code, shared across every installed security.blocklist
@@ -2010,8 +2010,15 @@ type BlocklistSource struct {
 	// Default refresh interval of a source of this kind. 0 means 3600, a
 	// value below 60 is invalid.
 	RefreshSeconds int32 `protobuf:"varint,4,opt,name=refresh_seconds,json=refreshSeconds,proto3" json:"refresh_seconds,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// What a list of this kind may be used for, each value at most once:
+	// "deny", the addresses in the list may not connect, or "allow", only the
+	// addresses in the list may connect. Empty means "deny" only. The person
+	// picks one of them for each source, and blocklist.fetch is the same for
+	// both. A host that does not know this field ignores it and offers "deny"
+	// only.
+	Modes         []string `protobuf:"bytes,5,rep,name=modes,proto3" json:"modes,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *BlocklistSource) Reset() {
@@ -2070,6 +2077,13 @@ func (x *BlocklistSource) GetRefreshSeconds() int32 {
 		return x.RefreshSeconds
 	}
 	return 0
+}
+
+func (x *BlocklistSource) GetModes() []string {
+	if x != nil {
+		return x.Modes
+	}
+	return nil
 }
 
 // ManifestDiscovery is the metadata block of the upstream.discovery
@@ -2954,12 +2968,13 @@ const file_nginxui_plugin_v1_manifest_proto_rawDesc = "" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12L\n" +
 	"\rconfiguration\x18\x03 \x01(\v2&.nginxui.plugin.v1.ConfigurationSchemaR\rconfiguration\"Q\n" +
 	"\x11ManifestBlocklist\x12<\n" +
-	"\asources\x18\x01 \x03(\v2\".nginxui.plugin.v1.BlocklistSourceR\asources\"\xb0\x01\n" +
+	"\asources\x18\x01 \x03(\v2\".nginxui.plugin.v1.BlocklistSourceR\asources\"\xc6\x01\n" +
 	"\x0fBlocklistSource\x12\x12\n" +
 	"\x04code\x18\x01 \x01(\tR\x04code\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12L\n" +
 	"\rconfiguration\x18\x03 \x01(\v2&.nginxui.plugin.v1.ConfigurationSchemaR\rconfiguration\x12'\n" +
-	"\x0frefresh_seconds\x18\x04 \x01(\x05R\x0erefreshSeconds\"W\n" +
+	"\x0frefresh_seconds\x18\x04 \x01(\x05R\x0erefreshSeconds\x12\x14\n" +
+	"\x05modes\x18\x05 \x03(\tR\x05modes\"W\n" +
 	"\x11ManifestDiscovery\x12B\n" +
 	"\tproviders\x18\x01 \x03(\v2$.nginxui.plugin.v1.DiscoveryProviderR\tproviders\"\x89\x01\n" +
 	"\x11DiscoveryProvider\x12\x12\n" +

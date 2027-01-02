@@ -345,3 +345,49 @@ func TestFieldTypeEnumsAllowList(t *testing.T) {
 		}
 	}
 }
+
+// TestBlocklistSourceModes asserts that the optional modes of a blocklist
+// source accept each of "deny" and "allow" at most once, that a source may
+// leave them out, and that both forms decode into the proto.
+func TestBlocklistSourceModes(t *testing.T) {
+	data, err := os.ReadFile(schemaPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var manifest node
+	if err = json.Unmarshal(data, &manifest); err != nil {
+		t.Fatal(err)
+	}
+
+	source := manifest["$defs"].(node)["blocklistSource"].(node)
+	if slices.Contains(source["required"].([]any), any("modes")) {
+		t.Error("modes is required, which rejects every manifest written before it")
+	}
+	modes, ok := source["properties"].(node)["modes"].(node)
+	if !ok {
+		t.Fatal("$defs/blocklistSource has no modes")
+	}
+	if enum, _ := modes["items"].(node)["enum"].([]any); !slices.Equal(enum, []any{"deny", "allow"}) {
+		t.Errorf("modes accepts %v, want deny and allow only", enum)
+	}
+	if modes["uniqueItems"] != true {
+		t.Error("modes accepts duplicates")
+	}
+	if modes["minItems"] != float64(1) {
+		t.Error("modes accepts an empty array")
+	}
+
+	for text, want := range map[string][]string{
+		`{"blocklist": {"sources": [{"code": "ip-list", "name": "IP list"}]}}`:                             nil,
+		`{"blocklist": {"sources": [{"code": "ip-list", "name": "IP list", "modes": ["deny", "allow"]}]}}`: {"deny", "allow"},
+	} {
+		var decoded pluginv1.Manifest
+		if err := protojson.Unmarshal([]byte(text), &decoded); err != nil {
+			t.Errorf("%s: %v", text, err)
+			continue
+		}
+		if got := decoded.GetBlocklist().GetSources()[0].GetModes(); !slices.Equal(got, want) {
+			t.Errorf("%s: modes %v, want %v", text, got, want)
+		}
+	}
+}

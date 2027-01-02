@@ -337,7 +337,7 @@ message ManifestBlocklist {
 }
 
 // BlocklistSource describes one kind of source a plugin can fetch a list of
-// addresses to deny from.
+// addresses from.
 message BlocklistSource {
   // Source kind code, shared across every installed security.blocklist
   // plugin.
@@ -348,6 +348,13 @@ message BlocklistSource {
   // Default refresh interval of a source of this kind. 0 means 3600, a
   // value below 60 is invalid.
   int32 refresh_seconds = 4;
+  // What a list of this kind may be used for, each value at most once:
+  // "deny", the addresses in the list may not connect, or "allow", only the
+  // addresses in the list may connect. Empty means "deny" only. The person
+  // picks one of them for each source, and blocklist.fetch is the same for
+  // both. A host that does not know this field ignores it and offers "deny"
+  // only.
+  repeated string modes = 5;
 }
 
 // ManifestDiscovery is the metadata block of the upstream.discovery
