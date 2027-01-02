@@ -27,9 +27,11 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 //
 // Blocklist is the security.blocklist capability. A plugin that declares the
-// capability fetches lists of addresses to deny from the kinds of source its
-// manifest lists (a threat feed, a reputation service, a shared ban list),
-// and the host is the caller: it turns every list into nginx deny rules. See
+// capability fetches lists of addresses from the kinds of source its manifest
+// lists (a threat feed, a reputation service, a shared ban list), and the
+// host is the caller: it turns every list into nginx deny rules, or into
+// allow rules when the source kind supports that (BlocklistSource.modes) and
+// the person chose it. See
 // https://nginxui.com/plugin/capabilities/blocklist.
 type BlocklistClient interface {
 	// Fetches the current entries of one source.
@@ -59,9 +61,11 @@ func (c *blocklistClient) Fetch(ctx context.Context, in *BlocklistFetchRequest, 
 // for forward compatibility.
 //
 // Blocklist is the security.blocklist capability. A plugin that declares the
-// capability fetches lists of addresses to deny from the kinds of source its
-// manifest lists (a threat feed, a reputation service, a shared ban list),
-// and the host is the caller: it turns every list into nginx deny rules. See
+// capability fetches lists of addresses from the kinds of source its manifest
+// lists (a threat feed, a reputation service, a shared ban list), and the
+// host is the caller: it turns every list into nginx deny rules, or into
+// allow rules when the source kind supports that (BlocklistSource.modes) and
+// the person chose it. See
 // https://nginxui.com/plugin/capabilities/blocklist.
 type BlocklistServer interface {
 	// Fetches the current entries of one source.
